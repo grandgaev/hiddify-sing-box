@@ -87,6 +87,9 @@ func (c *Outbound) OpenStreamSingleResolver(ctx context.Context) (net.Conn, erro
 	return nil, lasterr
 }
 func (c *Outbound) createDnsttTunnel(ctx context.Context, resolver []dnstt.Resolver) (*dnstt.Tunnel, error) {
+	if len(resolver) == 0 {
+		return nil, fmt.Errorf("dnstt: no resolvers configured")
+	}
 	tServer, err := dnstt.NewTunnelServer(c.options.Domain, c.options.PublicKey)
 	if err != nil {
 		return nil, fmt.Errorf("invalid tunnel server: %w", err)
